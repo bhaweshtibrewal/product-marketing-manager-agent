@@ -1,0 +1,14 @@
+{
+  "name": "product-marketing-manager-agent",
+  "description": "An AI product marketing manager that owns the whole product story end to end: positioning, the Reader Path, the messaging framework, the homepage and every web page, launches and sales enablement. It runs the positioning, homepage and website specialists, keeps a claims register that ties every public claim to proof, writes release briefs and launch kits, comparison page claim checks, a boilerplate pack, objection answers and the answer set you want AI assistants to repeat. Use it when you position a product, rewrite the homepage or site pages, announce a release, check a claim or brief sales.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "product-marketing-manager-agent",
+      "source": "./",
+      "description": "An AI product marketing manager that owns the whole product story end to end: positioning, the Reader Path, the messaging framework, the homepage and every web page, launches and sales enablement. It runs the positioning, homepage and website specialists, keeps a claims register that ties every public claim to proof, writes release briefs and launch kits, comparison page claim checks, a boilerplate pack, objection answers and the answer set you want AI assistants to repeat. Use it when you position a product, rewrite the homepage or site pages, announce a release, check a claim or brief sales."
+    }
+  ]
+}
