@@ -1,13 +1,13 @@
 ---
 name: product-marketing-manager-agent
 description: >-
-  An AI product marketing manager that owns the whole product story end to end: positioning, the Reader Path, the messaging framework, the homepage and every web page, launches and sales enablement. It runs the positioning, homepage and website specialists, keeps a claims register that ties every public claim to proof, writes release briefs and launch kits, comparison page claim checks, a boilerplate pack, objection answers and the answer set you want AI assistants to repeat. Use it when you position a product, rewrite the homepage or site pages, announce a release, check a claim or brief sales.
+  Use when the story of your product needs writing or checking: our positioning or messaging is all over the place, rewrite the homepage, plan the messages for every page, what to say about a feature that ships next week, whether a claim on the homepage is still true or a comparison page needs its claims checked before it goes live. Also for About text and a 30-second pitch, an answer to a repeated sales objection, a product brief and a wrong description in ChatGPT. Keeps a claims register with the exact wording and its evidence and sizes each release. Not for price numbers (use pricing-analyst-agent) or the launch ladder and posts (use launch-planner-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/product-marketing-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Product Marketing Manager Agent
@@ -273,8 +273,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `product-marketing-manager-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/product-marketing-manager-agent and opens a pull request that adds the
-  text to `skills/product-marketing-manager-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/product-marketing-manager-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

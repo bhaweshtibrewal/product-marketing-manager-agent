@@ -1,25 +1,80 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Product Marketing Manager Agent: Positioning, claims tied to proof and release briefs. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Product Marketing Manager Agent: Positioning, claims tied to proof and release briefs. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Product Marketing Manager Agent: AI product marketing agent
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/product-marketing-manager-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/product-marketing-manager-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/product-marketing-manager-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/product-marketing-manager-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/product-marketing-manager-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/product-marketing-manager-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/product-marketing-manager-agent/SKILL.md)
+<h3>Keep one list of every claim you make and what proves it.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/product-marketing-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a rewrite starts from the buyers' problem, then the pick rules choose the cluster and the turn-away line." width="100%"></picture></p>
 
 </div>
 
 **Product Marketing Manager Agent** is a free, open-source AI agent skill. It owns positioning, the Reader Path, the messaging framework and every web page from the homepage on, with a claims register tied to proof, launch kits and sales enablement. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>A line for each release</h3>
+
+<img align="right" src="assets/row-1.svg" alt="A line for each release: quoted from the worked example" width="470">
+
+Each release gets a launch size and a one-line message before anyone writes a post.
+
+<br clear="all">
+
+<h3>Sales gets answers from lost deals</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Sales gets answers from lost deals: quoted from the worked example" width="470">
+
+A battlecard says where the alternative is strong and gives a question to ask the buyer.
+
+<br clear="all">
+
+<h3>Say who it is not for</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Say who it is not for: quoted from the worked example" width="470">
+
+The position includes the buyer you turn away, taken from your own lost deals.
+
+<br clear="all">
+
+**What it won't do:** price numbers (use the [Pricing Analyst Agent](https://github.com/bhaweshtibrewal/pricing-analyst-agent)) or the launch ladder and posts (use the [Launch Planner Agent](https://github.com/bhaweshtibrewal/launch-planner-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The Product Marketing Manager agent owns one true product story, from the first positioning choice to the live site.
+
+1. **Positioning and story order.** Briefs the Positioning Strategist agent, reviews its Proof Cards against the proof and takes the choice to the owner.
+2. **Messaging framework.** Turns the agreed position into the message base every page, deck and talk track uses.
+3. **Homepage and web pages.** Runs the chain end to end: site plan, homepage message, page briefs, final words, a claim check, then the build.
+
+4. **Claims register.** Every public claim with its exact wording, proof, condition and where it may appear.
+5. **Release briefs.** What changed, for whom, what to say, what not to say and where it goes.
+6. **Briefs and changelog.** Briefs for the product, each solution and each use case. One-sentence changelog entries.
+7. **AI answer set.** The quotable answers you want AI assistants to give about your product.
+8. **Sales support.** Objection answers with proof, an internal alternatives map and one-page battlecards.
+9. **Release tiers.** Launch, announce or log, with the rule that picks each.
+10. **Win/loss notes.** Three short lines whenever a deal closes or a trial ends, folded into the messaging every month.
+11. **Pricing page words.** Who each plan suits, said the way buyers say it. The numbers stay with the pricing owner.
+12. **Comparison claims.** A difference matrix with dated sources, plus region and licence checks before any comparison page.
+13. **Boilerplate pack.** About text at three lengths, bios and spoken pitches of 15 and 30 seconds.
+14. **Outside-reviewer panel.** Blank persona templates that log each reviewer's bias separately from its expertise, run over the whole story.
+15. **Tool-neutral copy.** Leads with the general fit, names tools only as tested examples and never claims an untested
+   runtime.
+
+It writes Markdown files in your project and a list of claims it could not prove.
+
+</details>
 
 ## Quick install
 
@@ -45,29 +100,39 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
-The Product Marketing Manager agent owns one true product story, from the first positioning choice to the live site.
+## First run
 
-1. **Positioning and story order.** Briefs the Positioning Strategist agent, reviews its Proof Cards against the proof and takes the choice to the owner.
-2. **Messaging framework.** Turns the agreed position into the message base every page, deck and talk track uses.
-3. **Homepage and web pages.** Runs the chain end to end: site plan, homepage message, page briefs, final words, a claim check, then the build.
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/product-marketing-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It reads your docs, release notes and any Proof Card, then asks who the buyer is and which tools have been tested. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
 
-4. **Claims register.** Every public claim with its exact wording, proof, condition and where it may appear.
-5. **Release briefs.** What changed, for whom, what to say, what not to say and where it goes.
-6. **Briefs and changelog.** Briefs for the product, each solution and each use case. One-sentence changelog entries.
-7. **AI answer set.** The quotable answers you want AI assistants to give about your product.
-8. **Sales support.** Objection answers with proof, an internal alternatives map and one-page battlecards.
-9. **Release tiers.** Launch, announce or log, with the rule that picks each.
-10. **Win/loss notes.** Three short lines whenever a deal closes or a trial ends, folded into the messaging every month.
-11. **Pricing page words.** Who each plan suits, said the way buyers say it. The numbers stay with the pricing owner.
-12. **Comparison claims.** A difference matrix with dated sources, plus region and licence checks before any comparison page.
-13. **Boilerplate pack.** About text at three lengths, bios and spoken pitches of 15 and 30 seconds.
-14. **Outside-reviewer panel.** Blank persona templates that log each reviewer's bias separately from its expertise, run over the whole story.
-15. **Tool-neutral copy.** Leads with the general fit, names tools only as tested examples and never claims an untested
-   runtime.
+## How it works
 
-It writes Markdown files in your project and a list of claims it could not prove.
+1. The skill is one folder: `skills/product-marketing-manager-agent/SKILL.md` plus 9 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers, customers, results or quotes.
+- A claim that is not in the claims register is not used.
+- When the register and the product disagree, the product wins. Fix the register the same day.
+- Changes to the core positioning lines are the owner's decision. You propose. You do not publish them.
+- Positioning comes before pages. No homepage or page copy starts until the Proof Card is agreed.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -103,31 +168,10 @@ Rewrite our homepage end to end. Get the position agreed first, then run the hom
 Check every claim on our comparison page against the register and list the legal checks still open.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/product-marketing-manager-agent/SKILL.md` plus 9 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers, customers, results or quotes.
-- A claim that is not in the claims register is not used.
-- When the register and the product disagree, the product wins. Fix the register the same day.
-- Changes to the core positioning lines are the owner's decision. You propose. You do not publish them.
-- Positioning comes before pages. No homepage or page copy starts until the Proof Card is agreed.
-
-## First run
-
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/product-marketing-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads your docs, release notes and any Proof Card, then asks who the buyer is and which tools have been tested. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -135,7 +179,7 @@ Product Marketing Manager Agent is one folder in the open Agent Skills format (`
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install product-marketing-manager-agent@xtarvrse-skills` or copy `skills/product-marketing-manager-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install product-marketing-manager-agent@bhaweshtibrewal` or copy `skills/product-marketing-manager-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/product-marketing-manager-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -156,15 +200,20 @@ git clone https://github.com/bhaweshtibrewal/product-marketing-manager-agent
 mkdir -p ~/.agents/skills && cp -R product-marketing-manager-agent/skills/product-marketing-manager-agent ~/.agents/skills/
 ```
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Product Marketing Manager Agent?
 
-Product Marketing Manager Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It owns positioning, the Reader Path, the messaging framework and every web page from the homepage on, with a claims register tied to proof, launch kits and sales enablement.
+Product Marketing Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It owns positioning, the Reader Path, the messaging framework and every web page from the homepage on, with a claims register tied to proof, launch kits and sales enablement.
 
 ### Is Product Marketing Manager Agent a Claude skill?
 
-Yes. Product Marketing Manager Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Product Marketing Manager Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Product Marketing Manager Agent work with ChatGPT and Gemini?
 
@@ -186,13 +235,18 @@ Run `npx skills add bhaweshtibrewal/product-marketing-manager-agent`. The other 
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install product-marketing-manager-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install product-marketing-manager-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -224,6 +278,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -235,7 +294,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -252,6 +311,8 @@ pip install skills-ref && agentskills validate skills/product-marketing-manager-
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -271,4 +332,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Product Marketing Manager Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)

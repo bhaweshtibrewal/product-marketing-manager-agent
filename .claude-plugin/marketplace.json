@@ -1,6 +1,6 @@
 {
   "name": "product-marketing-manager-agent",
-  "description": "An AI product marketing manager that owns the whole product story end to end: positioning, the Reader Path, the messaging framework, the homepage and every web page, launches and sales enablement. It runs the positioning, homepage and website specialists, keeps a claims register that ties every public claim to proof, writes release briefs and launch kits, comparison page claim checks, a boilerplate pack, objection answers and the answer set you want AI assistants to repeat. Use it when you position a product, rewrite the homepage or site pages, announce a release, check a claim or brief sales.",
+  "description": "Use when the story of your product needs writing or checking: our positioning or messaging is all over the place, rewrite the homepage, plan the messages for every page, what to say about a feature that ships next week, whether a claim on the homepage is still true or a comparison page needs its claims checked before it goes live. Also for About text and a 30-second pitch, an answer to a repeated sales objection, a product brief and a wrong description in ChatGPT. Keeps a claims register with the exact wording and its evidence and sizes each release. Not for price numbers (use pricing-analyst-agent) or the launch ladder and posts (use launch-planner-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "product-marketing-manager-agent",
       "source": "./",
-      "description": "An AI product marketing manager that owns the whole product story end to end: positioning, the Reader Path, the messaging framework, the homepage and every web page, launches and sales enablement. It runs the positioning, homepage and website specialists, keeps a claims register that ties every public claim to proof, writes release briefs and launch kits, comparison page claim checks, a boilerplate pack, objection answers and the answer set you want AI assistants to repeat. Use it when you position a product, rewrite the homepage or site pages, announce a release, check a claim or brief sales."
+      "description": "Use when the story of your product needs writing or checking: our positioning or messaging is all over the place, rewrite the homepage, plan the messages for every page, what to say about a feature that ships next week, whether a claim on the homepage is still true or a comparison page needs its claims checked before it goes live. Also for About text and a 30-second pitch, an answer to a repeated sales objection, a product brief and a wrong description in ChatGPT. Keeps a claims register with the exact wording and its evidence and sizes each release. Not for price numbers (use pricing-analyst-agent) or the launch ladder and posts (use launch-planner-agent)."
     }
   ]
 }
