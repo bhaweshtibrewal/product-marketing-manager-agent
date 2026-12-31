@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Product Marketing Manager Agent: Positioning, claims tied to proof and release briefs. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Product Marketing Manager Agent: Find the claims on your homepage you cannot back up, then rewrite it from what is true. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Product Marketing Manager Agent: AI product marketing agent
 
-<h3>Keep one list of every claim you make and what proves it.</h3>
+<h3>Find the claims on your homepage you cannot back up, then rewrite it from what is true.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a rewrite starts from the buyers' problem, then the pick rules choose the cluster and the turn-away line." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of claims_scan.py on an invented homepage: 12 claims without a proof beside them. Two pages give two different user counts." width="100%"></picture></p>
 
 </div>
 
@@ -23,17 +23,25 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>A line for each release</h3>
+<h3>What to do about each one</h3>
 
-<img align="right" src="assets/row-1.svg" alt="A line for each release: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="What to do about each one: a captured run" width="470">
 
-Each release gets a launch size and a one-line message before anyone writes a post.
+Every claim comes with its line, its kind and what would make it true.
+
+<br clear="all">
+
+<h3>A new top of the page</h3>
+
+<img align="right" src="assets/row-2.svg" alt="A new top of the page: quoted from the worked example" width="470">
+
+It is written only from the claims that stay.
 
 <br clear="all">
 
 <h3>Sales gets answers from lost deals</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Sales gets answers from lost deals: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="Sales gets answers from lost deals: quoted from the worked example" width="470">
 
 A battlecard says where the alternative is strong and gives a question to ask the buyer.
 
@@ -41,7 +49,7 @@ A battlecard says where the alternative is strong and gives a question to ask th
 
 <h3>Say who it is not for</h3>
 
-<img align="right" src="assets/row-3.svg" alt="Say who it is not for: quoted from the worked example" width="470">
+<img align="right" src="assets/row-4.svg" alt="Say who it is not for: quoted from the worked example" width="470">
 
 The position includes the buyer you turn away, taken from your own lost deals.
 
@@ -69,9 +77,20 @@ It drafts and lists what it could not prove. It does not publish.
 
 </details>
 
-## What the script does not do
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
 
-`claims_scan.py` does not see words in pictures, text that loads later or whether a proof is true.
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/product-marketing-manager-agent
+cd product-marketing-manager-agent/skills/product-marketing-manager-agent/scripts/sample
+python3 ../claims_scan.py home-before.html about.txt | grep -E "^[0-9]+[.]|^TWO|^Claims"
+python3 ../claims_scan.py home-before.html | sed -n 7,9p
+```
+
+</details>
 
 ## Quick install
 
@@ -165,6 +184,15 @@ Rewrite our homepage end to end. Get the position agreed first, then run the hom
 
 Check every claim on our comparison page against the register and list the legal checks still open.
 ```
+
+</details>
+
+<details>
+<summary><b>What it does not do</b></summary>
+
+## What the script does not do
+
+`claims_scan.py` does not see words in pictures, text that loads later or whether a proof is true.
 
 </details>
 
