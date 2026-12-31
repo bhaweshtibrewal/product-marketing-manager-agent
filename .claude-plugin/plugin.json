@@ -1,7 +1,7 @@
 {
   "name": "product-marketing-manager-agent",
   "description": "Use when the story of your product needs writing or checking: rewrite the homepage in one sitting, find every claim on a page you cannot prove, our positioning or messaging is all over the place, plan the messages for every page, what to say about a feature that ships next week, whether a claim on the homepage is still true or a comparison page needs its claims checked before it goes live. Also for About text and a 30-second pitch, an answer to a repeated sales objection, a product brief and a wrong description in ChatGPT. Has a script that lists each claim with its exact words and spots two pages that give different numbers. Not for price numbers (use pricing-analyst-agent) or the launch ladder and posts (use launch-planner-agent).",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

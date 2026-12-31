@@ -2,6 +2,12 @@
 
 All notable changes to Product Marketing Manager are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Product Marketing Manager: tell your product's story with claims you can prove". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - New: `references/one-sitting-rewrite.md`. Paste a homepage, get the claims table and a new top of the page, shown before and after on
