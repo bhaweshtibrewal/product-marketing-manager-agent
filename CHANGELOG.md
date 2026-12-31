@@ -2,6 +2,15 @@
 
 All notable changes to Product Marketing Manager are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `references/one-sitting-rewrite.md`. Paste a homepage, get the claims table and a new top of the page, shown before and after on
+  an invented company.
+- New: `scripts/claims_scan.py` lists claims of nine kinds with their exact words, says whether a proof stands beside them and finds
+  the same thing counted differently on two pages.
+- Changed: page copy no longer waits for an agreed Proof Card from another agent. The chain for a team is in `references/story-to-pages.md`.
+- `SKILL.md` is less than half as long and gives a first result before it asks anything.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

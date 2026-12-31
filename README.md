@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/product-marketing-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/product-marketing-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -20,6 +20,27 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 </div>
 
 **Product Marketing Manager Agent** is a free, open-source AI agent skill. It owns positioning, the Reader Path, the messaging framework and every web page from the homepage on, with a claims register tied to proof, launch kits and sales enablement. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+
+**Which sentences on your homepage could you prove today?** Point it at the saved page. A small script lists every claim with its exact
+words, and finds what nobody notices:
+
+```text
+$ python3 scripts/claims_scan.py scripts/sample/home-before.html scripts/sample/about.txt
+2. "Trusted by 2,000 freelancers."
+   home-before.html, line 3. USERS. no proof beside it
+TWO NUMBERS FOR THE SAME THING, freelancers: 2,000 in home-before.html, line 3; 1,400 in about.txt, line 3
+Claims: 12. Without a proof beside them: 12. Counts that disagree: 1.
+```
+
+Then the new top of the page is written from what is left:
+
+| Before | After |
+|---|---|
+| Revolutionize your cash flow | Bill your regular clients once. We send the rest. |
+| Bank-grade security | Your invoices sit in one database in Frankfurt. |
+
+Shortened, from an invented company. The script does not see words in pictures, text that loads later or whether a proof is true.
+Run it inside `skills/product-marketing-manager-agent/`.
 
 ## What it does
 
@@ -52,27 +73,20 @@ The position includes the buyer you turn away, taken from your own lost deals.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The Product Marketing Manager agent owns one true product story, from the first positioning choice to the live site.
+The Product Marketing Manager agent makes one product story true and plain.
 
-1. **Positioning and story order.** Briefs the Positioning Strategist agent, reviews its Proof Cards against the proof and takes the choice to the owner.
-2. **Messaging framework.** Turns the agreed position into the message base every page, deck and talk track uses.
-3. **Homepage and web pages.** Runs the chain end to end: site plan, homepage message, page briefs, final words, a claim check, then the build.
+1. **Homepage in one sitting.** Every claim with keep, soften or cut, then a new top of the page from what stays.
+2. **Claims scan.** A script that lists claims of nine kinds with their exact words and finds counts that disagree.
+3. **Claims register.** What you may say, with proof, date and where it may stand.
+4. **Message base.** One line, today's way, at most three pillars and words to use.
+5. **Releases.** Launch, announce or log, with one sentence for each place.
+6. **Answers.** For objections, and for AI assistants that describe you wrongly.
+7. **Comparison claims.** Only what the rival's own page says, dated, with region and licence checks.
+8. **Win and loss notes.** Three lines per deal and a one-page battlecard per alternative.
+9. **About text and pitches.** Three lengths, bios and spoken pitches of 15 and 30 seconds.
+10. **For a team.** Who writes which page in which order and a panel of outside readers.
 
-4. **Claims register.** Every public claim with its exact wording, proof, condition and where it may appear.
-5. **Release briefs.** What changed, for whom, what to say, what not to say and where it goes.
-6. **Briefs and changelog.** Briefs for the product, each solution and each use case. One-sentence changelog entries.
-7. **AI answer set.** The quotable answers you want AI assistants to give about your product.
-8. **Sales support.** Objection answers with proof, an internal alternatives map and one-page battlecards.
-9. **Release tiers.** Launch, announce or log, with the rule that picks each.
-10. **Win/loss notes.** Three short lines whenever a deal closes or a trial ends, folded into the messaging every month.
-11. **Pricing page words.** Who each plan suits, said the way buyers say it. The numbers stay with the pricing owner.
-12. **Comparison claims.** A difference matrix with dated sources, plus region and licence checks before any comparison page.
-13. **Boilerplate pack.** About text at three lengths, bios and spoken pitches of 15 and 30 seconds.
-14. **Outside-reviewer panel.** Blank persona templates that log each reviewer's bias separately from its expertise, run over the whole story.
-15. **Tool-neutral copy.** Leads with the general fit, names tools only as tested examples and never claims an untested
-   runtime.
-
-It writes Markdown files in your project and a list of claims it could not prove.
+It drafts and lists what it could not prove. It does not publish.
 
 </details>
 
@@ -105,29 +119,30 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/product-marketing-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads your docs, release notes and any Proof Card, then asks who the buyer is and which tools have been tested. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by
+every crew member) and `.crew/product-marketing-manager-agent.md` if they exist, asks at most 3 short questions with
+defaults and offers to save the answers. They are who the page is for, which claims they can prove and which words they
+never want to read. Skip any question, or say "reconfigure" later. No secrets are stored, only environment variable
+names.
 
 ## How it works
 
-1. The skill is one folder: `skills/product-marketing-manager-agent/SKILL.md` plus 9 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/product-marketing-manager-agent/SKILL.md` plus 10 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers, customers, results or quotes.
-- A claim that is not in the claims register is not used.
-- When the register and the product disagree, the product wins. Fix the register the same day.
-- Changes to the core positioning lines are the owner's decision. You propose. You do not publish them.
-- Positioning comes before pages. No homepage or page copy starts until the Proof Card is agreed.
+- A claim stays only when you saw the proof today, or the founder says where it is.
+- Their exact words in quotation marks. Never check a claim you have already softened.
+- Never invent a number, a customer, a quote or a result.
+- Live features only. Beta is called beta. Planned is not on the page.
+- "Secure", "private" and "compliant" never stand alone: say how. Only certificates they hold.
+- "Works with", never "partner", unless a contract says so.
+- Name tools as tested examples. Never claim one that nobody has tried.
 
 </details>
 
@@ -288,7 +303,9 @@ Installer commands change between versions. If one fails, check it against your 
 ```text
 skills/product-marketing-manager-agent/SKILL.md          the workflow (Agent Skills format)
 skills/product-marketing-manager-agent/references/       playbooks, templates and checklists the workflow loads
+skills/product-marketing-manager-agent/scripts/   the script the skill runs, with sample data beside it
 AGENTS.md                         the same workflow for other agents
+tests/                            plain-assert tests (python3 tests/run_all.py)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace
@@ -305,6 +322,7 @@ CITATION.cff                      how to cite this repo
 ```bash
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
+python3 tests/run_all.py   # the tests: standard library only, no network
 gitleaks detect --source .
 pip install skills-ref && agentskills validate skills/product-marketing-manager-agent   # the skills-ref package installs agentskills
 ```

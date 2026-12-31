@@ -5,7 +5,7 @@
 Product Marketing Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/product-marketing-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -28,6 +28,8 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [review-panel.md](https://github.com/bhaweshtibrewal/product-marketing-manager-agent/blob/main/skills/product-marketing-manager-agent/references/review-panel.md): reference the skill loads on demand
 - [win-loss-and-battlecards.md](https://github.com/bhaweshtibrewal/product-marketing-manager-agent/blob/main/skills/product-marketing-manager-agent/references/win-loss-and-battlecards.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/product-marketing-manager-agent/blob/main/skills/product-marketing-manager-agent/references/worked-example.md): reference the skill loads on demand
+- [claims_scan.py](https://github.com/bhaweshtibrewal/product-marketing-manager-agent/blob/main/skills/product-marketing-manager-agent/scripts/claims_scan.py): standard-library script the skill runs
+- [one-sitting-rewrite.md](https://github.com/bhaweshtibrewal/product-marketing-manager-agent/blob/main/skills/product-marketing-manager-agent/references/one-sitting-rewrite.md): reference the skill loads on demand
 
 ## Install
 
