@@ -19,28 +19,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Product Marketing Manager Agent** is a free, open-source AI agent skill. It owns positioning, the Reader Path, the messaging framework and every web page from the homepage on, with a claims register tied to proof, launch kits and sales enablement. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
-
-**Which sentences on your homepage could you prove today?** Point it at the saved page. A small script lists every claim with its exact
-words, and finds what nobody notices:
-
-```text
-$ python3 scripts/claims_scan.py scripts/sample/home-before.html scripts/sample/about.txt
-2. "Trusted by 2,000 freelancers."
-   home-before.html, line 3. USERS. no proof beside it
-TWO NUMBERS FOR THE SAME THING, freelancers: 2,000 in home-before.html, line 3; 1,400 in about.txt, line 3
-Claims: 12. Without a proof beside them: 12. Counts that disagree: 1.
-```
-
-Then the new top of the page is written from what is left:
-
-| Before | After |
-|---|---|
-| Revolutionize your cash flow | Bill your regular clients once. We send the rest. |
-| Bank-grade security | Your invoices sit in one database in Frankfurt. |
-
-Shortened, from an invented company. The script does not see words in pictures, text that loads later or whether a proof is true.
-Run it inside `skills/product-marketing-manager-agent/`.
+**Product Marketing Manager Agent** is a free, open-source AI agent skill. It lists every claim on your homepage with its exact words and the proof it lacks, writes a new top of the page from what is true and keeps the claims register, launch briefs and sales answers in step. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
 
@@ -89,6 +68,10 @@ The Product Marketing Manager agent makes one product story true and plain.
 It drafts and lists what it could not prove. It does not publish.
 
 </details>
+
+## What the script does not do
+
+`claims_scan.py` does not see words in pictures, text that loads later or whether a proof is true.
 
 ## Quick install
 
