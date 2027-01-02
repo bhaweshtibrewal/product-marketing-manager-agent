@@ -2,15 +2,15 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 type: software
 title: "Product Marketing Manager Agent"
-abstract: "Product Marketing Manager Agent: AI product marketing agent. It owns positioning, the Reader Path, the messaging framework and every web page from the homepage on, with a claims register tied to proof, launch kits and sales enablement. Works in Claude Code and any agent that reads AGENTS.md. Free and open source under Apache-2.0."
+abstract: "Product Marketing Manager Agent: AI product marketing agent. It owns positioning, the Reader Path, the messaging framework and every web page from the homepage on, with a claims register tied to proof, launch kits and sales enablement. Works in any AI assistant or agent that loads Agent Skills or reads AGENTS.md. Free and open source under Apache-2.0."
 authors:
   - given-names: "Bhawesh"
     family-names: "Tibrewal"
 repository-code: "https://github.com/bhaweshtibrewal/product-marketing-manager-agent"
 url: "https://github.com/bhaweshtibrewal/ai-agents"
 license: Apache-2.0
-version: "0.5.1"
-date-released: 2027-01-01
+version: "0.5.2"
+date-released: 2027-01-02
 keywords:
   - "AI product marketing agent"
   - "product positioning"
@@ -18,12 +18,7 @@ keywords:
   - "release brief"
   - "sales objection handling"
   - "claims register"
-  - "Claude Code skill for product marketing"
+  - "AI agent skill for product marketing"
   - "AI agent skill"
   - "Agent Skills format"
-  - "Claude skill"
-  - "Claude Code skill"
-  - "ChatGPT skill"
-  - "Gemini skill"
-  - "Codex skill"
   - "AGENTS.md"
