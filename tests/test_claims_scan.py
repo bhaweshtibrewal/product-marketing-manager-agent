@@ -2,6 +2,7 @@ import contextlib
 import importlib.util
 import io
 import pathlib
+import re
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1] / "skills/product-marketing-manager-agent"
@@ -80,3 +81,38 @@ def test_worked_example_shows_what_the_script_prints():
         if line[:1].isdigit() and '. "' in line:
             assert line.split('. "', 1)[1].rstrip('"').strip('"') in text, line
     assert "TWO NUMBERS FOR THE SAME THING, freelancers: 2,000 in home-before.html, line 3; 1,400 in about.txt, line 3" in text
+
+
+def test_counts_with_million_or_thousand_are_claims_and_compared():
+    out = run("Over 2.5 million users rely on it." + FILL, "We have 2,000,000 users." + FILL)[1]
+    assert "USERS" in out.split("Over 2.5 million users")[1].splitlines()[1], out
+    assert "TWO NUMBERS FOR THE SAME THING, users: 2,500,000 in p0.txt" in out, out
+    assert "TWO NUMBERS" not in run("Used by 3 thousand teams." + FILL, "We have 3,000 teams." + FILL)[1]
+
+
+def test_the_word_report_alone_is_not_a_source():
+    out = run("Build a report and save 40% of your week." + FILL)[1]
+    assert "no proof beside it" in out and "names a source" not in out, out
+    assert "names a source" in run("It saves 40% of the week (source: our 2026 test log)." + FILL)[1]
+
+
+def test_a_claim_repeated_in_one_file_lists_every_line():
+    out = run("<p>The fastest editor.</p><p>" + FILL + "</p>\n\n<p>The fastest editor.</p>")[1]
+    assert out.count('"The fastest editor."') == 1 and "also line 3" in out, out
+
+
+def test_a_relative_markdown_link_is_a_link():
+    out = run("# Home\n\nIt cuts costs by 40%. [See the study](/study)\n\n" + FILL)[1]
+    assert "a link stands beside it: open it" in out, out
+
+
+def test_sample_counts_match_the_doc():
+    d = ROOT / "scripts/sample"
+    doc = (ROOT / "references/one-sitting-rewrite.md").read_text()
+    counts = []
+    for page in ("home-before.html", "home-after.html"):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            cs.main([str(d / page)])
+        counts.append(int(re.search(r"Claims: (\d+)\.", buf.getvalue())[1]))
+    assert f"The scan finds {counts[0]} claims on the old one and {counts[1]} on the new one" in doc, counts

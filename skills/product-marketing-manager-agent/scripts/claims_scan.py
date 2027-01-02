@@ -19,11 +19,13 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 NUM = r"\d{1,3}(?:[,.]\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
+MULT = r"(?:\s?(?:k|m)\b|\s(?:thousand|million)\b)?"
+SCALE = {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6}
 # kind: (what it looks like, what to do without a proof)
 KINDS = [
     ("RESULT", rf"(?:{NUM})\s?(?:%|percent\b|x\b|times\b)|\b(?:save|saves|saved|cut|cuts|gain|grow|grew|boost)\w*\b[^.]*?(?:{NUM})|\b(?:twice|half|double|triple)s?\b",
      "Show the source with its date beside it. No source? Say what it does without the number."),
-    ("USERS", rf"\b(?:trusted|loved|used|chosen) by\b|\bjoin (?:over |more than )?(?:{NUM})|(?:{NUM})\+?k?\+? (?:happy )?(?:customers|users|teams|companies|businesses|people|shops|freelancers|developers|founders|clients)\b",
+    ("USERS", rf"\b(?:trusted|loved|used|chosen) by\b|\bjoin (?:over |more than )?(?:{NUM})|(?:{NUM}){MULT}\+? (?:happy )?(?:customers|users|teams|companies|businesses|people|shops|freelancers|developers|founders|clients)\b",
      "Give the real count and the month it was counted. A logo needs written permission."),
     ("BEST", r"\b(?:the best|best[- ](?:in|of)[- ]\w+|number one|#\s?1|no\.? 1|leading|fastest|easiest|simplest|cheapest|smartest|most \w+|world[- ]class|the only|the first (?:and only|\w+ (?:to|that)\b)|unmatched|award[- ]winning)\b",
      "Nobody can check it. Replace it with the one fact behind it."),
@@ -40,8 +42,8 @@ KINDS = [
      "It says nothing a rival could not say. Cut it."),
 ]
 KINDS = [(k, re.compile(p, re.I), d) for k, p, d in KINDS]
-PROOF = re.compile(r"\b(?:source|measured|as of|counted (?:in|on)|according to|see how|case study|test log|checked on|report)\b", re.I)
-COUNTED = re.compile(rf"({NUM})(k?)\+? (?:happy )?(customers|users|teams|companies|businesses|people|shops|freelancers|developers|founders|clients|countries|integrations|templates)\b", re.I)
+PROOF = re.compile(r"\b(?:source|measured|as of|counted (?:in|on)|according to|see how|case study|test log|checked on|report (?:from|by|dated))\b", re.I)
+COUNTED = re.compile(rf"({NUM})({MULT})\+? (?:happy )?(customers|users|teams|companies|businesses|people|shops|freelancers|developers|founders|clients|countries|integrations|templates)\b", re.I)
 SKIP = {"script", "style", "noscript", "template", "svg"}
 BLOCK = {"p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "li", "td", "th", "section", "header", "footer", "br", "blockquote", "figcaption", "button", "title", "article", "nav", "main", "dt", "dd", "tr", "ul"}
 
@@ -101,23 +103,26 @@ def blocks(path: Path) -> list[tuple[int, str, bool]]:
         got, line = [], 1
         for para in re.split(r"(\n\s*\n)", text):
             if para.strip():
-                got.append([line + len(para) - len(para.lstrip("\n")), re.sub(r"^[#>*\s-]+", "", para), bool(re.search(r"\]\(https?:|https?://", para))])
+                got.append([line + len(para) - len(para.lstrip("\n")), re.sub(r"^[#>*\s-]+", "", para), bool(re.search(r"\]\((?:https?:|/)|https?://", para))])
             line += para.count("\n")
     return [(n, " ".join(t.split()), link) for n, t, link in got if t.strip()]
 
 
 def scan(path: Path) -> tuple[list[dict], int, list]:
-    hits, words, counts, seen = [], 0, [], set()
+    hits, words, counts, seen = [], 0, [], {}
     for line, text, link in blocks(path):
         words += len(text.split())
         for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9“\"])", text):
             for m in COUNTED.finditer(s):
-                n = float(re.sub(r"[,.](?=\d{3}\b)", "", m[1])) * (1000 if m[2] else 1)
+                n = float(re.sub(r"[,.](?=\d{3}\b)", "", m[1])) * SCALE.get(m[2].strip().lower(), 1)
                 counts.append((m[3].lower(), n, path.name, line))
             kinds = [(k, d) for k, rx, d in KINDS if rx.search(s)]
-            if kinds and s.casefold() not in seen:
-                seen.add(s.casefold())
-                hits.append({"file": path.name, "line": line, "words": s, "kinds": kinds, "proof": "words" if PROOF.search(s) else "link" if link else ""})
+            if kinds and s.casefold() in seen:
+                if line not in seen[s.casefold()]["also"] and line != seen[s.casefold()]["line"]:
+                    seen[s.casefold()]["also"].append(line)
+            elif kinds:
+                seen[s.casefold()] = {"file": path.name, "line": line, "also": [], "words": s, "kinds": kinds, "proof": "words" if PROOF.search(s) else "link" if link else ""}
+                hits.append(seen[s.casefold()])
     return hits, words, counts
 
 
@@ -146,7 +151,7 @@ def main(argv=None) -> int:
         print("NOT READ: " + s)
     for n, h in enumerate(hits, 1):
         proof = {"": "no proof beside it", "link": "a link stands beside it: open it", "words": "names a source: open it"}[h["proof"]]
-        print(f"\n{n}. \"{h['words']}\"\n   {h['file']}, line {h['line']}. {' + '.join(k for k, _ in h['kinds'])}. {proof}")
+        print(f"\n{n}. \"{h['words']}\"\n   {h['file']}, line {h['line']}{''.join(f', also line {n}' for n in h['also'])}. {' + '.join(k for k, _ in h['kinds'])}. {proof}")
         print("   Do: " + " ".join(d for _, d in h["kinds"][:2]))
     differ = {}
     for noun, value, f, line in counts:

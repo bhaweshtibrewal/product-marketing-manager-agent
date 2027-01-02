@@ -2,6 +2,15 @@
 
 All notable changes to Product Marketing Manager are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+Script fixes only. Each has a test that failed before and passes now.
+
+- Fixed: `claims_scan.py` missed user counts written with million or thousand ("Over 2.5 million users"). They are now claims, and two pages that count the same thing differently are compared at their full size.
+- Fixed: the word "report" on its own counted as a named source. A report now counts only as "report from", "report by" or "report dated".
+- Fixed: a Markdown link to a page of the same site, such as `[See the study](/study)`, was not seen as a link beside the claim.
+- Fixed: a claim repeated in one file was listed once with no word about the other places. It is still listed once, now with every other line it is on.
+
 ## v0.5.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.
